@@ -1,16 +1,91 @@
-# 实验三：长尾图像分类
 
-实验三历史迭代代码（原始文件，未修改）
-1. run_experiment3_mac(1).py：V1–V3 初版
-2. run_experiment3_optimized.py：ResNet18 消融优化
-3. run_experiment3_v5_clip(1).py：CLIP 最终版
-将脚本与原课程 train.csv、classes.csv、sample_submission.csv 及 train/test 文件夹（或 ZIP）放到同一目录。
-使用 Apple Silicon Mac 的 VS Code Python 环境，安装 torch、torchvision、open_clip_torch、numpy、pandas、scikit-learn、scipy、matplotlib、pillow、tqdm 等所需依赖。首次加载预训练权重需联网。
-终端依次运行（需要时选择相应版本）：
+# 实验三：长尾问题下的图像分类
+
+## 1. 实验目标
+
+针对具有长尾类别分布的图像数据，完成十类别图像分类任务。
+
+实验通过迁移学习、类别重采样、模型微调及预训练特征提取等方法，改善类别不平衡问题，并探索不同模型结构对少数类别识别能力的影响。
+
+实验主要评价指标为 Macro-F1，即各类别 F1 值的算术平均值，使不同类别在评价过程中具有相同权重。
+
+## 2. 模型迭代过程
+
+| 阶段 | 模型与方法 | 主要改进 |
+|---|---|---|
+| V1 | ResNet18 冻结特征层 | 建立迁移学习基线 |
+| V2 | ResNet18 微调 | 增强预训练模型对当前数据的适应能力 |
+| V3 | 类别均衡训练 | 通过加权采样改善长尾类别的学习效果 |
+| V4 | ResNet18 消融与优化 | 比较不同训练和模型优化策略 |
+| V5 | CLIP 预训练特征 | 利用视觉预训练特征进行分类，并比较类别均衡及预测策略 |
+
+## 3. 代码文件说明
+
+| 文件 | 内容 |
+|---|---|
+| `run_experiment3_mac(1).py` | V1–V3：ResNet18 基线、微调与类别均衡实验 |
+| `run_experiment3_optimized.py` | ResNet18 消融及优化实验 |
+| `run_experiment3_v5_clip(1).py` | CLIP 特征提取、分类模型与交叉验证 |
+
+## 4. 实验结果
+
+| 评价方式 | Macro-F1 |
+|---|---:|
+| 本地五折交叉验证 | 0.6534 |
+| 课程平台最终测试 | 0.6452 |
+
+本次实验按时完成提交，平台测试集共包含 378 张图像。
+
+本地交叉验证与平台测试结果具有一定一致性。长尾类别训练样本不足、类别之间的视觉特征相似性以及预训练特征对当前任务的适应程度，均可能限制模型的整体分类表现。
+
+后续可进一步探索数据增强、类别均衡损失函数以及针对少数类别的特征学习方法。
+
+## 5. 实验复现
+
+### 安装依赖
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+原实验使用 Apple Silicon Mac 的 Python 环境。PyTorch 可根据设备条件选择 CPU、MPS 或 CUDA。
+
+首次加载预训练模型权重时需要联网。
+
+### 准备数据
+
+将教师提供的数据放至本实验目录：
+
+- train.csv
+- classes.csv
+- sample_submission.csv
+- train 图像文件夹或对应 ZIP 文件
+- test 图像文件夹或对应 ZIP 文件
+
+### 运行代码
+
+运行 ResNet18 基础及改进实验：
+
+```bash
 python "run_experiment3_mac(1).py"
+```
+
+运行 ResNet18 优化实验：
+
+```bash
 python run_experiment3_optimized.py
+```
+
+运行 CLIP 实验：
+
+```bash
 python "run_experiment3_v5_clip(1).py" --batch-size 8 --folds 5 --seed 42
-脚本保持历史原样，优化版结果目录为 experiment4_results（历史命名）；未重跑、未修改代码。
+```
 
+也可根据设备性能调整批量大小及运行设备。
 
-本仓库不含课程图像数据或模型权重。平台第2次有效提交 Macro-F1=0.6452；本地五折均值0.6534，二者口径不同。
+## 6. 说明
+
+本目录保留具有代表性的历史迭代代码，未重新训练。ResNet18 优化脚本的输出目录 `experiment4_results` 为历史命名，不代表课程实验四。
+
+仓库不包含课程原始图像、模型权重及逐样本预测文件。实验结果可能因硬件条件、软件依赖及随机训练过程存在细微差异。
