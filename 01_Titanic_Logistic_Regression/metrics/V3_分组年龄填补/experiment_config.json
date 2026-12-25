@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "epochs": 300,
+  "l2": 0.01,
+  "learning_rate": 0.05,
+  "cv_folds": 5,
+  "learning_rates": {
+    "BGD": 0.1,
+    "SGD": 0.01,
+    "mini-batch": 0.05
+  },
+  "selected_mode": "mini-batch",
+  "threshold": 0.5,
+  "fill_values": {
+    "Age": "28.0",
+    "Fare": "14.5",
+    "SibSp": "0.0",
+    "Parch": "0.0",
+    "Pclass": "3",
+    "Sex": "male",
+    "Embarked": "S"
+  }
+}
